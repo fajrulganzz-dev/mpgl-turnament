@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPL Draft Pick Overlay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: transparent;
+            color: #fff;
+            overflow: hidden;
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+        }
+        .container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 40px 60px;
+        }
+        /* Team Containers Styling */
+        .team-section {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .team-header {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .team-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        /* Pick & Ban Slots */
+        .slots-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .slot {
+            width: 100%;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slot.active {
+            border-color: #f39c12;
+            box-shadow: 0 0 15px #f39c12;
+        }
+        /* Timer Center */
+        .center-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .timer-box {
+            font-size: 64px;
+            font-weight: 900;
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #e74c3c;
+            padding: 10px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.5);
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tim Biru / Kiri -->
+        <div class="team-section">
+            <div class="team-header">
+                <img id="logo-blue" class="team-logo" src="" alt="">
+                <span id="name-blue">TEAM BLUE</span>
+            </div>
+            <div class="slots-container" id="blue-picks">
+                <!-- Slot Pick & Ban akan dirender otomatis via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Timer Tengah -->
+        <div class="center-section">
+            <div class="timer-box" id="timer-display">30</div>
+        </div>
+
+        <!-- Tim Merah / Kanan -->
+        <div class="team-section" style="align-items: flex-end;">
+            <div class="team-header" style="flex-direction: row-reverse;">
+                <img id="logo-red" class="team-logo" src="" alt="">
+                <span id="name-red">TEAM RED</span>
+            </div>
+            <div class="slots-container" id="red-picks" style="align-items: flex-end; width: 100%;">
+                <!-- Slot Pick & Ban akan dirender otomatis via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logika Sinkronisasi Data Draft Pick dari LocalStorage / Dashboard Admin
+        function updateOverlay() {
+            const draftData = JSON.parse(localStorage.getItem('mpl_draft_state')) || {};
+            
+            if(draftData.blueTeamName) document.getElementById('name-blue').innerText = draftData.blueTeamName;
+            if(draftData.redTeamName) document.getElementById('name-red').innerText = draftData.redTeamName;
+            
+            if(draftData.blueLogo) document.getElementById('logo-blue').src = draftData.blueLogo;
+            if(draftData.redLogo) document.getElementById('logo-red').src = draftData.redLogo;
+
+            if(draftData.timer !== undefined) {
+                document.getElementById('timer-display').innerText = draftData.timer;
+            }
+        }
+
+        // Jalankan sinkronisasi setiap detik / saat ada perubahan
+        setInterval(updateOverlay, 500);
+    </script>
+</body>
+</html>
