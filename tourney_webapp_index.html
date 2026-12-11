@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TourneyBase - Platform Turnamen & Cari Tim Esports</title>
+  <style>
+:root {
+  --bg-main: #090c14;
+  --bg-card: #111624;
+  --bg-card-hover: #171e30;
+  --bg-input: #0d111c;
+  --border-color: #1f293d;
+  --accent-gold: #f5b70a;
+  --accent-gold-hover: #d9a004;
+  --accent-cyan: #06b6d4;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  padding-bottom: 85px;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 12, 20, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #f5b70a, #b45309);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.brand span {
+  color: var(--accent-gold);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-gold {
+  background: var(--accent-gold);
+  color: #090c14;
+}
+.btn-gold:hover { background: var(--accent-gold-hover); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+.btn-outline:hover { background: var(--bg-card); }
+
+.btn-cyan {
+  background: var(--accent-cyan);
+  color: #090c14;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.page-section {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-box {
+  text-align: center;
+  padding: 28px 16px;
+  background: radial-gradient(circle at top, #1b2236 0%, var(--bg-main) 75%);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 183, 10, 0.15);
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.hero-box h1 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.hero-box h1 span {
+  color: var(--accent-gold);
+  display: block;
+}
+
+.hero-box p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.nav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: left;
+}
+.nav-card:hover {
+  border-color: var(--accent-gold);
+  background: var(--bg-card-hover);
+}
+.nav-card .icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+.nav-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+.nav-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.guide-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px;
+}
+.guide-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--accent-gold);
+}
+.guide-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.guide-num {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(245, 183, 10, 0.2);
+  color: var(--accent-gold);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+}
+
+.seg-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-card);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 14px;
+}
+.seg-tab {
+  padding: 10px;
+  text-align: center;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: 0.2s;
+}
+.seg-tab.active {
+  background: rgba(245, 183, 10, 0.16);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 183, 10, 0.4);
+}
+.seg-tab.solid-active {
+  background: var(--accent-gold);
+  color: #090c14;
+}
+
+.search-input, .form-control {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  outline: none;
+}
+.search-input:focus, .form-control:focus {
+  border-color: var(--accent-gold);
+}
+
+.game-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+.game-pills::-webkit-scrollbar { height: 4px; }
+.game-pills::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+.pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill.active {
+  background: var(--accent-gold);
+  color: #090c14;
+  border-color: var(--accent-gold);
+}
+.pill img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.game-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.game-tag img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.meta-line {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 6px 0;
+}
+.status-open {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.status-ongoing {
+  background: rgba(245, 183, 10, 0.15);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 183, 10, 0.3);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.forum-header h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 4px; }
+.forum-header h2 { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4; }
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1e293b;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--accent-gold);
+  border: 1px solid var(--border-color);
+}
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.chip {
+  background: #1a2234;
+  border: 1px solid var(--border-color);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  color: var(--text-main);
+}
+.note-box {
+  background: var(--bg-input);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+
+.chat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  height: 62vh;
+  display: flex;
+  flex-direction: column;
+}
+.chat-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.msg {
+  max-width: 80%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.msg.incoming {
+  background: #1a2234;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+.msg.outgoing {
+  background: rgba(245, 183, 10, 0.2);
+  border: 1px solid rgba(245, 183, 10, 0.4);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+.msg-meta {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+}
+.chat-input-row {
+  padding: 10px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+}
+.chat-input-row input {
+  margin-bottom: 0;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  color: #090c14;
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+}
+.announce-box {
+  background: rgba(245, 183, 10, 0.08);
+  border: 1px solid rgba(245, 183, 10, 0.3);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(9, 12, 20, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 0 10px;
+  z-index: 60;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.nav-item.active {
+  color: var(--accent-gold);
+}
+.nav-item span.ico {
+  font-size: 1.25rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-backdrop.open {
+  display: flex;
+}
+.modal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand" onclick="switchPage('beranda')">
+      <div class="brand-logo">TB</div>
+      <div>Tourney<span>Base</span></div>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" onclick="downloadAppVersion()">📲 Download App</button>
+      <button class="btn btn-outline btn-sm" onclick="openModal('modal-auth')">Masuk</button>
+      <button class="btn btn-gold btn-sm" onclick="openModal('modal-auth')">Daftar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="page-beranda" class="page-section active">
+      <div class="hero-box">
+        <span class="badge-pill">ELEVATE YOUR GAME</span>
+        <h1>THE BASE OF CHAMPIONS <span>Kalau Bukan Kalian, Siapa Lagi?</span></h1>
+        <p>Platform turnamen esports & scrim komunitas. Bangun tim solid, ikuti turnamen resmi developer, dan asah skill setiap hari.</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-gold" onclick="switchPage('turnament')">Lihat Turnamen</button>
+          <button class="btn btn-outline" onclick="switchPage('caritim')">Cari Tim / Pemain</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="nav-card" onclick="switchPage('turnament')">
+          <div class="icon">🏆</div>
+          <h3>Turnamen & Scrim</h3>
+          <p>Ikuti turnamen resmi atau latihan scrim mingguan.</p>
+        </div>
+        <div class="nav-card" onclick="switchPage('caritim')">
+          <div class="icon">👥</div>
+          <h3>Cari Tim</h3>
+          <p>Temukan tim impian atau rekrut pemain baru.</p>
+        </div>
+        <div class="nav-card" onclick="switchPage('chat')">
+          <div class="icon">💬</div>
+          <h3>Chat</h3>
+          <p>Diskusi & janjian main dengan pemain atau kapten tim.</p>
+        </div>
+        <div class="nav-card" onclick="switchPage('akun')">
+          <div class="icon">👤</div>
+          <h3>Akun</h3>
+          <p>Kelola profil, pengumuman, dan riwayat turnamen.</p>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h2>📖 Cara Menggunakan Web TourneyBase</h2>
+        <div class="guide-step">
+          <div class="guide-num">1</div>
+          <div><strong>Masuk / Daftar Akun:</strong> Klik tombol Masuk/Daftar di pojok kanan atas untuk menyimpan username dan nomor WhatsApp Anda.</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">2</div>
+          <div><strong>Ikut Turnamen atau Scrim:</strong> Buka menu <em>Turnamen</em>, pilih tab Turnamen atau Scrim, filter game, lalu klik tombol <em>Daftar</em> sebelum waktu ditutup.</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">3</div>
+          <div><strong>Cari Tim / Rekrut Pemain:</strong> Masuk ke menu <em>Cari Tim</em>, buat postingan sesuai role & rank (otomatis terhapus setelah 8 hari).</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">4</div>
+          <div><strong>Chat Langsung:</strong> Tekan tombol <em>Chat</em> pada kartu pemain atau tim untuk langsung berkomunikasi di ruang obrolan.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-turnament" class="page-section">
+      <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:12px;">Turnamen & Scrim</h1>
+
+      <div class="seg-tabs">
+        <div id="tab-turnament" class="seg-tab active" onclick="setTourneySub('turnament')">TURNAMEN</div>
+        <div id="tab-scrim" class="seg-tab" onclick="setTourneySub('scrim')">SCRIM</div>
+      </div>
+
+      <div id="btn-create-scrim-wrap" style="display:none;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);padding:10px 14px;border-radius:10px;border:1px solid var(--border-color);">
+          <span id="scrim-limit-info" style="font-size:0.8rem;color:var(--text-muted);">Kuota Scrim Mingguan: 0 / 10</span>
+          <button class="btn btn-gold btn-sm" onclick="openModal('modal-scrim')">+ Buat Scrim</button>
+        </div>
+      </div>
+
+      <input type="text" class="search-input" placeholder="🔍 Cari nama turnamen atau nama game..." oninput="handleTourneySearch(this.value)">
+      <div id="tourney-game-pills" class="game-pills"></div>
+      <div id="events-list"></div>
+    </section>
+
+    <section id="page-caritim" class="page-section">
+      <div class="forum-header">
+        <h1>cari tim atau pemain</h1>
+        <h2>cari tim untuk bergabung, rekrut pemain untuk timmu. postingan akan otomatis di hapus jika sudah 8 hari</h2>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%;margin-bottom:14px;" onclick="openModal('modal-post')">+ Buat Postingan Cari Tim / Pemain</button>
+
+      <div class="seg-tabs">
+        <div id="ftab-player" class="seg-tab solid-active" onclick="setForumSub('player')">Pemain cari tim</div>
+        <div id="ftab-team" class="seg-tab" onclick="setForumSub('team')">Tim cari pemain</div>
+      </div>
+
+      <div id="forum-game-pills" class="game-pills"></div>
+      <div id="forum-list"></div>
+    </section>
+
+    <section id="page-chat" class="page-section">
+      <div class="chat-box">
+        <div class="chat-header">
+          <span id="chat-room-title">💬 Forum Chat Cari Tim & Pemain</span>
+          <span style="font-size:0.75rem;color:var(--accent-green);">● Online</span>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form class="chat-input-row" onsubmit="sendChat(event)">
+          <input type="text" id="chat-input" class="form-control" placeholder="Tulis pesan untuk mencari tim / pemain..." required>
+          <button type="submit" class="btn btn-gold">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-akun" class="page-section">
+      <div class="profile-card">
+        <div id="acc-avatar" class="profile-avatar">P</div>
+        <div style="flex:1;">
+          <div id="acc-username" style="font-size:1.15rem;font-weight:800;">ProPlayer_ID</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">WhatsApp: <strong id="acc-wa">0812****890</strong></div>
+          <label class="btn btn-outline btn-sm" style="margin-top:8px;display:inline-flex;cursor:pointer;">
+            📷 Ganti Foto Profil
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadProfilePic(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="announce-box">
+        <div style="font-weight:800;color:var(--accent-gold);font-size:0.88rem;margin-bottom:4px;">📢 Announcement Web & Turnamen</div>
+        <div id="acc-announcement" style="font-size:0.84rem;color:var(--text-main);line-height:1.45;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;margin-bottom:10px;">📜 Riwayat Daftar Turnamen</h3>
+        <div id="acc-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="nav-beranda" class="nav-item active" onclick="switchPage('beranda')">
+      <span class="ico">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button id="nav-turnament" class="nav-item" onclick="switchPage('turnament')">
+      <span class="ico">🏆</span>
+      <span>Turnamen</span>
+    </button>
+    <button id="nav-caritim" class="nav-item" onclick="switchPage('caritim')">
+      <span class="ico">👥</span>
+      <span>Cari Tim</span>
+    </button>
+    <button id="nav-chat" class="nav-item" onclick="switchPage('chat')">
+      <span class="ico">💬</span>
+      <span>Chat</span>
+    </button>
+    <button id="nav-akun" class="nav-item" onclick="switchPage('akun')">
+      <span class="ico">👤</span>
+      <span>Akun</span>
+    </button>
+  </nav>
+
+  <div id="modal-auth" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Masuk / Daftar Akun</h3>
+        <button class="close-btn" onclick="closeModal('modal-auth')">&times;</button>
+      </div>
+      <form onsubmit="submitAuth(event)">
+        <label>Username</label>
+        <input type="text" id="auth-username" class="form-control" placeholder="Masukkan username..." required>
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="auth-wa" class="form-control" placeholder="Contoh: 081234567890" required>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Simpan & Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-scrim" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Buat Jadwal Scrim (Max 10/Minggu)</h3>
+        <button class="close-btn" onclick="closeModal('modal-scrim')">&times;</button>
+      </div>
+      <form onsubmit="submitScrim(event)">
+        <label>Nama Scrim</label>
+        <input type="text" id="scrim-name" class="form-control" placeholder="Contoh: Scrim Malam Minggu #2" required>
+        <label>Pilih Game</label>
+        <select id="scrim-game" class="form-control" required></select>
+        <label>Mulai Tanggal & Jam</label>
+        <input type="datetime-local" id="scrim-start" class="form-control" required>
+        <label>Pendaftaran Ditutup (Tanggal & Jam)</label>
+        <input type="datetime-local" id="scrim-close" class="form-control" required>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Publikasikan Scrim (Gratis)</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-post" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Form Cari Tim atau Pemain</h3>
+        <button class="close-btn" onclick="closeModal('modal-post')">&times;</button>
+      </div>
+      <form onsubmit="submitForumPost(event)">
+        <label>Pilih Kategori Forum</label>
+        <select id="post-type" class="form-control" onchange="togglePostFormFields()">
+          <option value="player">Pemain Cari Tim</option>
+          <option value="team">Tim Cari Pemain (Rekrut)</option>
+        </select>
+
+        <label>Pilih Game</label>
+        <select id="post-game" class="form-control" required></select>
+
+        <div id="fields-player">
+          <label>Role</label>
+          <input type="text" id="post-role" class="form-control" placeholder="Contoh: Gold Lane">
+          <label>Rank</label>
+          <input type="text" id="post-rank" class="form-control" placeholder="Contoh: Immortal">
+          <label>Pilihan Main</label>
+          <select id="post-playtime" class="form-control">
+            <option value="Pagi">Pagi</option>
+            <option value="Siang">Siang</option>
+            <option value="Sore">Sore</option>
+            <option value="Malam" selected>Malam</option>
+          </select>
+          <label>Note (Bebas)</label>
+          <textarea id="post-note-player" class="form-control" rows="2" placeholder="Tulis catatan tambahan..."></textarea>
+        </div>
+
+        <div id="fields-team" style="display:none;">
+          <label>Nama Tim</label>
+          <input type="text" id="post-team-name" class="form-control" placeholder="Masukkan nama tim...">
+          <label>Membutuhkan Role</label>
+          <input type="text" id="post-need-role" class="form-control" placeholder="Contoh: Jungler, Roamer">
+          <label>Note</label>
+          <textarea id="post-note-team" class="form-control" rows="2" placeholder="Syarat atau jadwal trial..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;">Posting Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      addDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDXSdv0csg4_9Izu5p03RILWzYFM1wpwBk",
+      authDomain: "pgturnamentwebap.firebaseapp.com",
+      projectId: "pgturnamentwebap",
+      storageBucket: "pgturnamentwebap.firebasestorage.app",
+      messagingSenderId: "493667440318",
+      appId: "1:493667440318:web:d0d5b192295b29d78f70ef",
+      measurementId: "G-6MNT3WESWL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    const STORAGE_KEY = 'tourneybase_public_local_v1';
+
+    const defaultGames = [
+      { id: 'mlbb', name: 'Mobile Legends', logo: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" rx="8" fill="%23d97706"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="14">ML</text></svg>' },
+      { id: 'ff', name: 'Free Fire', logo: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" rx="8" fill="%23dc2626"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="14">FF</text></svg>' },
+      { id: 'pubgm', name: 'PUBG Mobile', logo: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" rx="8" fill="%232563eb"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="12">PUBG</text></svg>' },
+      { id: 'valo', name: 'Valorant', logo: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" rx="8" fill="%23e11d48"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="14">VAL</text></svg>' }
+    ];
+
+    const now = Date.now();
+    const dayMs = 86400000;
+    const hourMs = 3600000;
+
+    const fallbackEvents = [
+      {
+        id: 'ev1',
+        type: 'turnament',
+        gameId: 'mlbb',
+        name: 'Premiero Cup Season 4',
+        startDate: new Date(now + 2 * dayMs).toISOString().slice(0, 16),
+        closeDate: new Date(now + 1 * dayMs).toISOString().slice(0, 16),
+        fee: 'Gratis'
+      },
+      {
+        id: 'ev3',
+        type: 'scrim',
+        gameId: 'mlbb',
+        name: 'Scrim Mingguan #1',
+        startDate: new Date(now + 3 * dayMs).toISOString().slice(0, 16),
+        closeDate: new Date(now + 2 * dayMs).toISOString().slice(0, 16),
+        fee: 'Gratis'
+      }
+    ];
+
+    const defaultPosts = [
+      {
+        id: 'p1',
+        type: 'player',
+        username: 'Gusti Muhammad Barok',
+        avatar: '',
+        gameId: 'mlbb',
+        role: 'Gold Lane',
+        rank: 'Immortal 120*',
+        playTime: 'Malam',
+        note: 'Mencari tim serius buat ikut turnamen & scrim rutin.',
+        createdAt: now - 1 * hourMs
+      },
+      {
+        id: 't1',
+        type: 'team',
+        teamName: 'Kamikaze Brothers Esport',
+        gameId: 'mlbb',
+        needRole: 'Jungler & Roamer',
+        note: 'Open trial malam ini jam 20.00 WIB, wajib mic on.',
+        createdAt: now - 2 * hourMs
+      }
+    ];
+
+    const defaultChats = [
+      { id: 'c1', sender: 'Gusti Muhammad Barok', text: 'Halo bro, masih butuh goldlaner untuk scrim malam ini?', time: '19:40', mine: false }
+    ];
+
+    function loadLocalState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const init = {
+          posts: defaultPosts,
+          chats: defaultChats,
+          user: {
+            loggedIn: true,
+            username: 'ProPlayer_ID',
+            whatsapp: '081234567890',
+            avatar: '',
+            history: []
+          },
+          announcement: 'Selamat datang di TourneyBase! Maksimal pembuatan Scrim komunitas adalah 10 scrim per minggu.'
+        };
+        saveLocalState(init);
+        return init;
+      }
+      const parsed = JSON.parse(raw);
+      const eightDaysMs = 8 * 86400000;
+      parsed.posts = (parsed.posts || []).filter(p => (Date.now() - p.createdAt) < eightDaysMs);
+      return parsed;
+    }
+
+    function saveLocalState(st) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    }
+
+    let localState = loadLocalState();
+    let firestoreGames = [...defaultGames];
+    let firestoreEvents = [...fallbackEvents];
+
+    let tourneySubTab = 'turnament';
+    let tourneyGameFilter = 'all';
+    let tourneySearch = '';
+    let forumSubTab = 'player';
+    let forumGameFilter = 'all';
+
+    // Real-time listener: koleksi games di Firestore
+    onSnapshot(collection(db, 'games'), (snapshot) => {
+      if (!snapshot.empty) {
+        firestoreGames = snapshot.docs.map(doc => {
+          const d = doc.data();
+          return {
+            id: d.id || doc.id,
+            name: d.name || 'Game',
+            logo: d.logo || defaultGames[0].logo
+          };
+        });
+      } else {
+        firestoreGames = [...defaultGames];
+      }
+      populateGameSelects();
+      renderEvents();
+      renderForum();
+    }, (err) => {
+      console.warn('Firestore games fallback:', err.message);
+      populateGameSelects();
+      renderEvents();
+      renderForum();
+    });
+
+    // Real-time listener: koleksi events (turnament & scrim) di Firestore
+    onSnapshot(collection(db, 'events'), (snapshot) => {
+      if (!snapshot.empty) {
+        firestoreEvents = snapshot.docs.map(doc => {
+          const d = doc.data();
+          return {
+            id: doc.id,
+            type: d.type || 'turnament',
+            gameId: d.gameId || 'mlbb',
+            name: d.name || 'Turnamen',
+            startDate: d.startDate || '',
+            closeDate: d.closeDate || '',
+            fee: d.fee || 'Gratis'
+          };
+        });
+      } else {
+        firestoreEvents = [...fallbackEvents];
+      }
+      renderEvents();
+    }, (err) => {
+      console.warn('Firestore events fallback:', err.message);
+      renderEvents();
+    });
+
+    window.switchPage = function(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const navBtn = document.getElementById('nav-' + pageId);
+      if (navBtn) navBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function formatDateTime(dtStr) {
+      if (!dtStr) return '-';
+      const d = new Date(dtStr);
+      if (isNaN(d.getTime())) return dtStr;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' +
+             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+    }
+
+    function timeAgo(ts) {
+      const diff = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+      if (diff < 60) return diff + ' menit yang lalu';
+      const hrs = Math.floor(diff / 60);
+      if (hrs < 24) return hrs + ' jam yang lalu';
+      const days = Math.floor(hrs / 24);
+      return days + ' hari yang lalu';
+    }
+
+    function maskPhone(phone) {
+      if (!phone) return '-';
+      if (phone.length <= 6) return phone;
+      return phone.slice(0, 4) + '****' + phone.slice(-3);
+    }
+
+    function getGame(id) {
+      return firestoreGames.find(g => g.id === id) || { id: 'other', name: 'Game', logo: defaultGames[0].logo };
+    }
+
+    function renderGamePills(containerId, activeId, onSelectFnName) {
+      const container = document.getElementById(containerId);
+      let html = `<div class="pill ${activeId === 'all' ? 'active' : ''}" onclick="${onSelectFnName}('all')">Semua</div>`;
+      firestoreGames.forEach(g => {
+        html += `<div class="pill ${activeId === g.id ? 'active' : ''}" onclick="${onSelectFnName}('${g.id}')">
+          <img src="${g.logo}" alt="${g.name}"> ${g.name}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    window.setTourneySub = function(sub) {
+      tourneySubTab = sub;
+      document.getElementById('tab-turnament').classList.toggle('active', sub === 'turnament');
+      document.getElementById('tab-scrim').classList.toggle('active', sub === 'scrim');
+      document.getElementById('btn-create-scrim-wrap').style.display = (sub === 'scrim') ? 'block' : 'none';
+      renderEvents();
+    };
+
+    window.setTourneyGame = function(gameId) {
+      tourneyGameFilter = gameId;
+      renderEvents();
+    };
+
+    window.handleTourneySearch = function(val) {
+      tourneySearch = val.toLowerCase();
+      renderEvents();
+    };
+
+    function renderEvents() {
+      renderGamePills('tourney-game-pills', tourneyGameFilter, 'setTourneyGame');
+      const listEl = document.getElementById('events-list');
+      const nowTs = Date.now();
+
+      const filtered = firestoreEvents.filter(ev => {
+        if (ev.type !== tourneySubTab) return false;
+        if (tourneyGameFilter !== 'all' && ev.gameId !== tourneyGameFilter) return false;
+        const g = getGame(ev.gameId);
+        if (tourneySearch && !ev.name.toLowerCase().includes(tourneySearch) && !g.name.toLowerCase().includes(tourneySearch)) {
+          return false;
+        }
+        return true;
+      });
+
+      const weekScrims = firestoreEvents.filter(e => e.type === 'scrim').length;
+      const scrimCounterEl = document.getElementById('scrim-limit-info');
+      if (scrimCounterEl) {
+        scrimCounterEl.textContent = `Kuota Scrim Mingguan: ${weekScrims} / 10 tersedia`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Belum ada jadwal ${tourneySubTab} untuk filter ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(ev => {
+        const g = getGame(ev.gameId);
+        const closeTs = new Date(ev.closeDate).getTime();
+        const isRegOpen = isNaN(closeTs) ? true : (nowTs < closeTs);
+        const isRegistered = localState.user.history.includes(ev.name);
+
+        return `
+          <div class="card">
+            <div class="game-tag">
+              <img src="${g.logo}" alt="${g.name}"> ${g.name}
+            </div>
+            <div class="card-title">${ev.name}</div>
+            <div class="meta-line">📅 Mulai Pendaftaran / Main: <strong>${formatDateTime(ev.startDate)}</strong></div>
+            <div class="meta-line">⏳ Pendaftaran Ditutup: <strong>${formatDateTime(ev.closeDate)}</strong></div>
+            <div>
+              ${isRegOpen
+                ? `<span class="status-badge status-open">Fase Pendaftaran</span>`
+                : `<span class="status-badge status-ongoing">Berlangsung</span>`
+              }
+            </div>
+            <div class="card-footer">
+              <div class="meta-line" style="margin:0;">Biaya Daftar: <strong style="color:var(--accent-gold);">${ev.fee || 'Gratis'}</strong></div>
+              ${isRegistered
+                ? `<button class="btn btn-outline btn-sm" disabled>✓ Terdaftar</button>`
+                : isRegOpen
+                  ? `<button class="btn btn-gold btn-sm" onclick="registerEvent('${ev.id}')">Daftar</button>`
+                  : `<button class="btn btn-outline btn-sm" disabled>Ditutup</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.registerEvent = function(evId) {
+      const ev = firestoreEvents.find(e => e.id === evId);
+      if (!ev) return;
+      if (!localState.user.history.includes(ev.name)) {
+        localState.user.history.push(ev.name);
+        saveLocalState(localState);
+        alert(`Berhasil mendaftar ke "${ev.name}"! Riwayat tersimpan di menu Akun.`);
+        renderEvents();
+        renderAccount();
+      }
+    };
+
+    window.submitScrim = async function(e) {
+      e.preventDefault();
+      const weekScrims = firestoreEvents.filter(ev => ev.type === 'scrim').length;
+      if (weekScrims >= 10) {
+        alert('Batas maksimal mingguan adalah 10 Scrim!');
+        return;
+      }
+      const payload = {
+        type: 'scrim',
+        gameId: document.getElementById('scrim-game').value,
+        name: document.getElementById('scrim-name').value.trim(),
+        startDate: document.getElementById('scrim-start').value,
+        closeDate: document.getElementById('scrim-close').value,
+        fee: 'Gratis',
+        createdAt: Date.now()
+      };
+      try {
+        await addDoc(collection(db, 'events'), payload);
+        closeModal('modal-scrim');
+        e.target.reset();
+      } catch (err) {
+        alert('Gagal menyimpan scrim ke Firestore: ' + err.message);
+      }
+    };
+
+    window.setForumSub = function(sub) {
+      forumSubTab = sub;
+      document.getElementById('ftab-player').classList.toggle('solid-active', sub === 'player');
+      document.getElementById('ftab-team').classList.toggle('solid-active', sub === 'team');
+      renderForum();
+    };
+
+    window.setForumGame = function(gameId) {
+      forumGameFilter = gameId;
+      renderForum();
+    };
+
+    window.togglePostFormFields = function() {
+      const type = document.getElementById('post-type').value;
+      document.getElementById('fields-player').style.display = (type === 'player') ? 'block' : 'none';
+      document.getElementById('fields-team').style.display = (type === 'team') ? 'block' : 'none';
+    };
+
+    window.submitForumPost = function(e) {
+      e.preventDefault();
+      const type = document.getElementById('post-type').value;
+      const gameId = document.getElementById('post-game').value;
+
+      if (type === 'player') {
+        localState.posts.unshift({
+          id: 'p_' + Date.now(),
+          type: 'player',
+          username: localState.user.username || 'Player_Anon',
+          avatar: localState.user.avatar || '',
+          gameId,
+          role: document.getElementById('post-role').value.trim(),
+          rank: document.getElementById('post-rank').value.trim(),
+          playTime: document.getElementById('post-playtime').value,
+          note: document.getElementById('post-note-player').value.trim(),
+          createdAt: Date.now()
+        });
+      } else {
+        localState.posts.unshift({
+          id: 't_' + Date.now(),
+          type: 'team',
+          teamName: document.getElementById('post-team-name').value.trim(),
+          gameId,
+          needRole: document.getElementById('post-need-role').value.trim(),
+          note: document.getElementById('post-note-team').value.trim(),
+          createdAt: Date.now()
+        });
+      }
+      saveLocalState(localState);
+      closeModal('modal-post');
+      e.target.reset();
+      togglePostFormFields();
+      renderForum();
+    };
+
+    function renderForum() {
+      renderGamePills('forum-game-pills', forumGameFilter, 'setForumGame');
+      const listEl = document.getElementById('forum-list');
+
+      const filtered = localState.posts.filter(p => {
+        if (p.type !== forumSubTab) return false;
+        if (forumGameFilter !== 'all' && p.gameId !== forumGameFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Belum ada postingan pada kategori ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const g = getGame(p.gameId);
+        if (p.type === 'player') {
+          const initial = p.username.charAt(0).toUpperCase();
+          return `
+            <div class="card">
+              <div class="user-row">
+                ${p.avatar ? `<img src="${p.avatar}" class="avatar">` : `<div class="avatar">${initial}</div>`}
+                <div>
+                  <div style="font-weight:800;font-size:1rem;">${p.username}</div>
+                  <div class="game-tag" style="margin:2px 0 0;">
+                    <img src="${g.logo}" alt="${g.name}"> ${g.name}
+                  </div>
+                </div>
+              </div>
+              <div class="tag-chips">
+                <span class="chip">Role: <strong>${p.role}</strong></span>
+                <span class="chip">Rank: <strong>${p.rank}</strong></span>
+                <span class="chip">Main: <strong>${p.playTime}</strong></span>
+              </div>
+              <div class="note-box">${p.note || '-'}</div>
+              <div class="card-footer">
+                <button class="btn btn-cyan btn-sm" onclick="startChatWith('${p.username}')">💬 Chat</button>
+                <span style="font-size:0.75rem;color:var(--text-dim);">${timeAgo(p.createdAt)}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="card">
+              <div class="game-tag">
+                <img src="${g.logo}" alt="${g.name}"> ${g.name}
+              </div>
+              <div class="card-title">${p.teamName}</div>
+              <div class="meta-line">Membutuhkan Role: <strong style="color:var(--accent-gold);">${p.needRole}</strong></div>
+              <div class="note-box">${p.note || '-'}</div>
+              <div class="card-footer">
+                <button class="btn btn-gold btn-sm" onclick="startChatWith('${p.teamName}')">💬 Chat</button>
+                <span style="font-size:0.75rem;color:var(--text-dim);">${timeAgo(p.createdAt)}</span>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    window.startChatWith = function(targetName) {
+      document.getElementById('chat-room-title').textContent = 'Chat dengan ' + targetName;
+      switchPage('chat');
+    };
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = localState.chats.map(c => `
+        <div class="msg ${c.mine ? 'outgoing' : 'incoming'}">
+          <div class="msg-meta">${c.sender} • ${c.time}</div>
+          <div>${c.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.sendChat = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      localState.chats.push({
+        id: 'm_' + Date.now(),
+        sender: localState.user.username || 'Saya',
+        text,
+        time: nowStr,
+        mine: true
+      });
+      saveLocalState(localState);
+      input.value = '';
+      renderChat();
+    };
+
+    function renderAccount() {
+      const u = localState.user;
+      document.getElementById('acc-username').textContent = u.loggedIn ? u.username : 'Tamu';
+      document.getElementById('acc-wa').textContent = u.loggedIn ? maskPhone(u.whatsapp) : '-';
+      const avEl = document.getElementById('acc-avatar');
+      if (u.avatar) {
+        avEl.innerHTML = `<img src="${u.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      } else {
+        avEl.textContent = (u.username || 'U').charAt(0).toUpperCase();
+      }
+      document.getElementById('acc-announcement').textContent = localState.announcement;
+
+      const histEl = document.getElementById('acc-history');
+      if (!u.history || u.history.length === 0) {
+        histEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.85rem;">Belum ada riwayat pendaftaran turnamen.</div>`;
+      } else {
+        histEl.innerHTML = u.history.map(h => `
+          <div style="padding:10px;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;font-size:0.88rem;">🏆 ${h}</span>
+            <span class="status-badge status-open" style="margin:0;">Terdaftar</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.submitAuth = function(e) {
+      e.preventDefault();
+      localState.user.loggedIn = true;
+      localState.user.username = document.getElementById('auth-username').value.trim();
+      localState.user.whatsapp = document.getElementById('auth-wa').value.trim();
+      saveLocalState(localState);
+      closeModal('modal-auth');
+      renderAccount();
+    };
+
+    window.uploadProfilePic = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        localState.user.avatar = ev.target.result;
+        saveLocalState(localState);
+        renderAccount();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.downloadAppVersion = function() {
+      const manifest = { name: "TourneyBase Mobile App", version: "1.0.0", url: window.location.href };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'TourneyBase-App-Installer.json';
+      a.click();
+    };
+
+    function populateGameSelects() {
+      const selects = ['scrim-game', 'post-game'];
+      selects.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = firestoreGames.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+        }
+      });
+    }
+
+    window.openModal = function(id) {
+      populateGameSelects();
+      document.getElementById(id).classList.add('open');
+    };
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    populateGameSelects();
+    renderEvents();
+    renderForum();
+    renderChat();
+    renderAccount();
+  </script>
+</body>
+</html>
